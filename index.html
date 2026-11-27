@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TUNE — 1,000 Movie Scripts &amp; 15,000 World Literature Books</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+            screenplay: ['"Courier Prime"', 'Courier', 'monospace'],
+            bookserif: ['"Lora"', 'Georgia', 'serif'],
+          },
+          colors: {
+            void: '#080A0F',
+            surface: '#0F131C',
+            surfaceElev: '#161C29',
+            surfaceHover: '#1F273A',
+            borderSubtle: 'rgba(255, 255, 255, 0.085)',
+            tuneCrimson: '#FF2A38',
+            tuneCrimsonDark: '#C81624',
+            tuneGold: '#FACC15',
+            tuneAmber: '#F59E0B',
+            tuneSky: '#38BDF8',
+            tuneSkyDark: '#0284C7',
+          },
+          boxShadow: {
+            glowCrimson: '0 0 24px -4px rgba(255, 42, 56, 0.42)',
+            glowSky: '0 0 24px -4px rgba(56, 189, 248, 0.35)',
+            cardDark: '0 14px 32px -10px rgba(0, 0, 0, 0.72)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #080A0F;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    .tune-backdrop {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 42, 56, 0.11), transparent 34%),
+        radial-gradient(circle at 86% 14%, rgba(56, 189, 248, 0.10), transparent 36%),
+        radial-gradient(circle at 52% 90%, rgba(250, 204, 21, 0.06), transparent 42%);
+    }
+    .font-mode-serif {
+      font-family: "Lora", Georgia, serif;
+    }
+    .font-mode-courier {
+      font-family: "Courier Prime", Courier, monospace;
+    }
+    .font-mode-sans {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080A0F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232B3E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased tune-backdrop min-h-screen flex flex-col selection:bg-tuneCrimson selection:text-white">
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-[85] pointer-events-none opacity-0 translate-y-3 transition-all duration-300 max-w-sm">
+    <div class="bg-surfaceElev text-white border border-tuneSky/40 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-tuneGold shrink-0"></span>
+      <span id="toast-message">Ready</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP STICKY HEADER (CUSTOM INLINE SVG TUNE LOGO + SEARCH + ACTIONS)     -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-md border-b border-borderSubtle">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Left: Hamburger + Custom Tune Emblem + Wordmark -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button
+          type="button"
+          onclick="toggleSidebarDrawer()"
+          aria-label="Toggle navigation sidebar"
+          class="w-9 h-9 rounded-xl bg-surfaceElev hover:bg-surfaceHover border border-borderSubtle text-slate-200 flex items-center justify-center transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <button type="button" onclick="switchPrimaryView('watch')" class="flex items-center gap-2.5 text-left group">
+          <!-- Custom Inline SVG Tune Emblem -->
+          <svg class="w-10 h-10 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="tune-emblem-grad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FF2A38"/>
+                <stop offset="55%" stop-color="#FACC15"/>
+                <stop offset="100%" stop-color="#38BDF8"/>
+              </linearGradient>
+            </defs>
+            <rect x="3" y="3" width="42" height="42" rx="13" fill="#121723" stroke="url(#tune-emblem-grad)" stroke-width="2.2"/>
+            <!-- Open Page & Soundwave / Play Tuning Bars -->
+            <path d="M12 16C16 14 21 15 24 18C27 15 32 14 36 16V33C32 31 27 32 24 35C21 32 16 31 12 33V16Z" fill="#080A0F" fill-opacity="0.55" stroke="#38BDF8" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M21 20.5L28.5 25L21 29.5V20.5Z" fill="#FF2A38" stroke="#FACC15" stroke-width="1.1" stroke-linejoin="round"/>
+            <circle cx="38" cy="11" r="2.4" fill="#FACC15"/>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <div class="flex items-baseline gap-1">
+              <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white">TUNE</span>
+              <span class="px-1.5 py-0.5 rounded bg-tuneCrimson/20 border border-tuneCrimson/40 text-tuneCrimson font-mono text-[9px] font-bold uppercase">
+                1K SCRIPTS &bull; 15K BOOKS
+              </span>
+            </div>
+            <span class="font-mono text-[10px] text-slate-400 mt-0.5 hidden sm:inline">
+              Screenplay &amp; World Book Reader
+            </span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Center: Global Search Bar (1,000 Scripts + 15,000 Books) -->
+      <div class="flex-1 max-w-2xl hidden md:flex items-center">
+        <div class="relative w-full flex items-center">
+          <input
+            id="global-search-input"
+            type="text"
+            oninput="handleGlobalSearch(this.value)"
+            placeholder="Search 1,000 scripts (SCR-0001..1000) or 15,000 books (BK-00001..15000, authors, languages)..."
+            class="w-full pl-4 pr-16 py-2 rounded-full bg-void border border-borderSubtle text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-tuneSky transition"
+          />
+          <button type="button" onclick="clearGlobalSearch()" class="absolute right-3 px-2 py-0.5 rounded bg-surfaceElev hover:bg-surfaceHover font-mono text-[11px] text-slate-300">
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Quick Library & Purchases Triggers -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" onclick="switchPrimaryView('saved')" class="px-2.5 sm:px-3 py-2 rounded-xl bg-surfaceElev hover:bg-surfaceHover border border-borderSubtle text-xs font-bold text-slate-200 flex items-center gap-1.5 transition">
+          <span class="text-tuneGold">&#9733;</span>
+          <span class="hidden sm:inline">Saved</span>
+          <span id="header-saved-count" class="font-mono text-[11px] text-tuneGold">0</span>
+        </button>
+
+        <button type="button" onclick="switchPrimaryView('purchases')" class="px-2.5 sm:px-3 py-2 rounded-xl bg-tuneCrimson hover:bg-tuneCrimsonDark text-white font-bold text-xs shadow-glowCrimson flex items-center gap-1.5 transition">
+          <span>Library</span>
+          <span id="header-purchases-count" class="px-1.5 py-0.2 rounded-full bg-black/35 font-mono text-[11px]">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Strip -->
+    <div class="md:hidden px-3 pb-2.5">
+      <input
+        id="mobile-search-input"
+        type="text"
+        oninput="syncMobileSearch(this.value)"
+        placeholder="Search 1,000 scripts or 15,000 books..."
+        class="w-full px-3.5 py-2 rounded-xl bg-void border border-borderSubtle text-xs text-white placeholder-slate-500 focus:outline-none focus:border-tuneSky"
+      />
+    </div>
+
+    <!-- Filter / Category Chips Bar -->
+    <div class="border-t border-borderSubtle bg-surface/80">
+      <div id="category-chips-bar" class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2 flex items-center gap-2 overflow-x-auto">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN LAYOUT: LEFT SIDEBAR + MAIN STAGE + RIGHT SUGGESTIONS SIDEBAR    -->
+  <!-- ===================================================================== -->
+  <div class="flex-1 max-w-[1600px] w-full mx-auto flex relative">
+
+    <!-- Mobile Backdrop for Sidebar Drawer -->
+    <div id="sidebar-backdrop" onclick="toggleSidebarDrawer(false)" class="fixed inset-0 z-40 hidden bg-black/70 lg:hidden"></div>
+
+    <!-- Left Collapsible / Responsive Sidebar -->
+    <aside id="left-sidebar" class="fixed lg:sticky top-16 left-0 z-40 h-[calc(100vh-4rem)] w-64 shrink-0 bg-surface lg:bg-surface/65 border-r border-borderSubtle -translate-x-full lg:translate-x-0 transition-transform duration-200 overflow-y-auto p-3.5 space-y-4">
+      <div class="space-y-1">
+        <div class="px-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-500">Navigation</div>
+
+        <button type="button" id="side-btn-watch" onclick="switchPrimaryView('watch')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-tuneCrimson/15 text-tuneCrimson border border-tuneCrimson/35 flex items-center justify-between transition">
+          <span>Home (Player &amp; Reader)</span>
+          <span class="font-mono text-[10px]">LIVE</span>
+        </button>
+
+        <button type="button" id="side-btn-scripts" onclick="switchPrimaryView('scripts')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-surfaceElev hover:text-white flex items-center justify-between transition">
+          <span>Scripts 1000</span>
+          <span class="font-mono text-[10px] text-tuneSky">SCR-0001..1000</span>
+        </button>
+
+        <button type="button" id="side-btn-books" onclick="switchPrimaryView('books')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-surfaceElev hover:text-white flex items-center justify-between transition">
+          <span>Book Library 15000</span>
+          <span class="font-mono text-[10px] text-tuneGold">BK-00001..15000</span>
+        </button>
+
+        <button type="button" id="side-btn-saved" onclick="switchPrimaryView('saved')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-surfaceElev hover:text-white flex items-center justify-between transition">
+          <span>Saved / Liked</span>
+          <span id="side-saved-count" class="font-mono text-[11px] text-tuneGold">0</span>
+        </button>
+
+        <button type="button" id="side-btn-purchases" onclick="switchPrimaryView('purchases')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-surfaceElev hover:text-white flex items-center justify-between transition">
+          <span>My Comments &amp; Purchases</span>
+          <span id="side-activity-count" class="font-mono text-[11px] text-tuneSky">0</span>
+        </button>
+      </div>
+
+      <!-- Language Filter in Sidebar -->
+      <div class="pt-3 border-t border-borderSubtle space-y-2 px-1">
+        <label for="sidebar-language-filter" class="block font-mono text-[10px] uppercase tracking-wider text-slate-400">
+          World Literature Language
+        </label>
+        <select id="sidebar-language-filter" onchange="handleLanguageFilterChange(this.value)" class="w-full px-3 py-2 rounded-xl bg-void border border-borderSubtle text-xs text-white focus:outline-none focus:border-tuneSky">
+          <option value="ALL">All Languages (10+)</option>
+        </select>
+      </div>
+
+      <!-- Quick Archive Status Box -->
+      <div class="bg-void rounded-2xl p-3.5 border border-borderSubtle space-y-2 text-xs">
+        <div class="font-mono text-[10px] font-bold uppercase text-tuneGold">Archive Telemetry</div>
+        <div class="flex justify-between font-mono text-[11px] text-slate-300">
+          <span>Movie Scripts:</span>
+          <span class="text-tuneSky font-bold">1,000</span>
+        </div>
+        <div class="flex justify-between font-mono text-[11px] text-slate-300">
+          <span>World Books:</span>
+          <span class="text-tuneGold font-bold">15,000</span>
+        </div>
+        <div class="flex justify-between font-mono text-[11px] text-slate-300">
+          <span>Owned Copies:</span>
+          <span id="side-owned-count" class="text-emerald-400 font-bold">0</span>
+        </div>
+      </div>
+
+      <!-- Reset Demo Data -->
+      <div class="pt-2 border-t border-borderSubtle">
+        <button type="button" onclick="resetAllDemoData()" class="w-full px-3 py-2 rounded-xl bg-surfaceElev hover:bg-tuneCrimson/20 hover:border-tuneCrimson/40 border border-borderSubtle font-mono text-xs text-slate-300 hover:text-white transition">
+          Reset Demo Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Center + Right Content Area -->
+    <div class="flex-1 min-w-0 px-3 sm:px-6 py-5 sm:py-6">
+
+      <!-- ================================================================= -->
+      <!-- VIEW A: YOUTUBE-STYLE WATCH & BOOK/SCRIPT READER + RIGHT SUGGESTIONS -->
+      <!-- ================================================================= -->
+      <section id="view-watch" class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+        <!-- Main Watch / Reader Stage (Left / Center: 8 cols on xl) -->
+        <div class="xl:col-span-8 space-y-5 min-w-0">
+
+          <!-- Reader Control Toolbar -->
+          <div class="bg-surface border border-borderSubtle rounded-2xl p-3.5 sm:p-4 shadow-cardDark space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="reader-code-badge" class="px-2.5 py-1 rounded-lg bg-tuneCrimson/20 border border-tuneCrimson/40 text-tuneCrimson font-mono text-xs font-bold">
+                  SCR-0001
+                </span>
+                <span id="reader-type-badge" class="px-2.5 py-1 rounded-lg bg-tuneSky/15 border border-tuneSky/35 text-tuneSky font-mono text-xs font-bold">
+                  FULL MOVIE SCRIPT
+                </span>
+                <span id="reader-lang-badge" class="px-2.5 py-1 rounded-lg bg-tuneGold/15 border border-tuneGold/35 text-tuneGold font-mono text-xs font-bold">
+                  English
+                </span>
+              </div>
+
+              <!-- Font Switcher & Size Controls -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" id="font-btn-serif" onclick="setReaderFont('serif')" class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold bg-tuneGold text-void transition">
+                  Serif
+                </button>
+                <button type="button" id="font-btn-courier" onclick="setReaderFont('courier')" class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold bg-void hover:bg-surfaceHover text-slate-300 border border-borderSubtle transition">
+                  Courier Prime
+                </button>
+                <button type="button" id="font-btn-sans" onclick="setReaderFont('sans')" class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold bg-void hover:bg-surfaceHover text-slate-300 border border-borderSubtle transition">
+                  Sans
+                </button>
+
+                <button type="button" onclick="adjustReaderFontSize(-2)" title="Decrease font size" class="px-2 py-1 rounded-lg bg-void hover:bg-surfaceHover border border-borderSubtle font-mono text-xs text-white">
+                  A-
+                </button>
+                <span id="reader-font-size-label" class="font-mono text-[11px] text-slate-400 px-1">16px</span>
+                <button type="button" onclick="adjustReaderFontSize(2)" title="Increase font size" class="px-2 py-1 rounded-lg bg-void hover:bg-surfaceHover border border-borderSubtle font-mono text-xs text-white">
+                  A+
+                </button>
+                <button type="button" onclick="cycleLineSpacing()" title="Cycle line spacing" class="px-2.5 py-1 rounded-lg bg-void hover:bg-surfaceHover border border-borderSubtle font-mono text-[11px] text-tuneSky">
+                  Line: <span id="reader-spacing-label">1.75</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Chapter / Scene Navigation + Auto-Scroll + Progress Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-borderSubtle">
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="stepReaderPart(-1)" class="px-3 py-1.5 rounded-xl bg-surfaceElev hover:bg-surfaceHover border border-borderSubtle font-mono text-xs font-bold text-white transition">
+                  &larr; Previous Scene/Part
+                </button>
+                <span id="reader-part-indicator" class="font-mono text-xs text-tuneGold font-semibold px-1">
+                  Part 1 / 6
+                </span>
+                <button type="button" onclick="stepReaderPart(1)" class="px-3 py-1.5 rounded-xl bg-surfaceElev hover:bg-surfaceHover border border-borderSubtle font-mono text-xs font-bold text-white transition">
+                  Next Scene/Part &rarr;
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2.5 flex-1 sm:flex-initial justify-end">
+                <button type="button" id="autoscroll-toggle-btn" onclick="toggleAutoScrollReader()" class="px-3 py-1.5 rounded-xl bg-void hover:bg-surfaceHover border border-tuneSky/40 font-mono text-xs font-bold text-tuneSky transition">
+                  Auto-Scroll: OFF
+                </button>
+                <span id="reader-progress-percent" class="font-mono text-xs font-bold text-emerald-400 shrink-0">
+                  0%
+                </span>
+              </div>
+            </div>
+
+            <!-- Reading Progress Bar -->
+            <div class="w-full h-1.5 rounded-full bg-void overflow-hidden">
+              <div id="reader-progress-bar" class="h-full bg-gradient-to-r from-tuneCrimson via-tuneGold to-tuneSky transition-all duration-150" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Interactive Book & Movie Script Reader Canvas -->
+          <div id="reader-scroll-box" onscroll="handleReaderScroll()" class="bg-surface border border-borderSubtle rounded-2xl p-5 sm:p-8 shadow-cardDark max-h-[540px] overflow-y-auto">
+            <div id="reader-content-body" class="font-mode-courier text-slate-200 leading-[1.75] space-y-4" style="font-size: 16px;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- YouTube-Style Title, Author/Director Meta & Action Bar -->
+          <div class="bg-surface border border-borderSubtle rounded-2xl p-4 sm:p-5 shadow-cardDark space-y-4">
+            <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+              <div class="space-y-1.5 min-w-0">
+                <h1 id="watch-item-title" class="font-display text-xl sm:text-2xl font-bold text-white leading-snug">
+                  Loading Item...
+                </h1>
+                <div id="watch-item-submeta" class="font-mono text-xs text-slate-400 flex flex-wrap items-center gap-2">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- Action Buttons: Like, Bookmark, Buy / Get Copy -->
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" id="watch-like-btn" onclick="toggleCurrentItemLike()" class="px-3.5 py-2 rounded-xl bg-surfaceElev hover:bg-surfaceHover border border-borderSubtle font-mono text-xs font-bold text-white flex items-center gap-1.5 transition">
+                  <span>&#10084;</span>
+                  <span>Like</span>
+                  <span id="watch-like-count" class="text-tuneGold">0</span>
+                </button>
+
+                <button type="button" id="watch-bookmark-btn" onclick="toggleCurrentItemBookmark()" class="px-3.5 py-2 rounded-xl bg-surfaceElev hover:bg-surfaceHover border border-borderSubtle font-mono text-xs font-bold text-slate-200 flex items-center gap-1.5 transition">
+                  <span>&#9733;</span>
+                  <span id="watch-bookmark-label">Save</span>
+                </button>
+
+                <button type="button" id="watch-buy-btn" onclick="openBuyModalForCurrentItem()" class="px-4 py-2 rounded-xl bg-tuneGold hover:bg-tuneAmber text-void font-bold text-xs sm:text-sm shadow transition">
+                  Buy / Get Copy ($4.99)
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-void/80 rounded-xl p-3.5 border border-borderSubtle text-xs sm:text-sm text-slate-300 leading-relaxed space-y-1">
+              <p id="watch-item-synopsis"></p>
+              <p id="watch-item-archive-info" class="font-mono text-[11px] text-tuneSky pt-1"></p>
+            </div>
+          </div>
+
+          <!-- Live Comments Section (Post, Like, Reply, Persisted in localStorage) -->
+          <div class="bg-surface border border-borderSubtle rounded-2xl p-4 sm:p-6 shadow-cardDark space-y-5">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-lg font-bold text-white">
+                Reader &amp; Director Comments (<span id="comments-count-label" class="font-mono text-tuneGold">0</span>)
+              </h2>
+              <span class="font-mono text-[11px] text-slate-400">Saved per Script/Book</span>
+            </div>
+
+            <form onsubmit="handleAddCommentSubmit(event)" class="space-y-3 bg-void p-4 rounded-2xl border border-borderSubtle">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input id="comment-author-input" type="text" placeholder="Your name (optional)"
+                  class="px-3.5 py-2 rounded-xl bg-surface border border-borderSubtle text-xs text-white placeholder-slate-500 focus:outline-none focus:border-tuneSky" />
+                <div class="sm:col-span-2">
+                  <input id="comment-text-input" type="text" required placeholder="Share a note on this scene, chapter, character, or edition..."
+                    class="w-full px-3.5 py-2 rounded-xl bg-surface border border-borderSubtle text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-tuneSky" />
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <button type="submit" class="px-4 py-2 rounded-xl bg-tuneCrimson hover:bg-tuneCrimsonDark text-white font-bold text-xs transition">
+                  Post Comment
+                </button>
+              </div>
+            </form>
+
+            <div id="comments-list-container" class="space-y-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right-Hand Suggestions Sidebar ("Up Next" / "Suggested Scripts & Books": 4 cols on xl) -->
+        <aside class="xl:col-span-4 space-y-4">
+          <div class="bg-surface border border-borderSubtle rounded-2xl p-4 shadow-cardDark space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-borderSubtle pb-3">
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-tuneSky">
+                  Dynamic Up Next
+                </span>
+                <h2 class="font-display text-base sm:text-lg font-bold text-white">
+                  Suggested Scripts &amp; Books
+                </h2>
+              </div>
+              <button type="button" onclick="refreshSuggestions()" class="px-2.5 py-1 rounded-lg bg-surfaceElev hover:bg-surfaceHover font-mono text-[11px] text-tuneGold transition">
+                Shuffle
+              </button>
+            </div>
+
+            <div id="right-suggestions-list" class="space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW B: 1,000 FULL MOVIE SCRIPTS BROWSER (SCR-0001..SCR-1000)     -->
+      <!-- ================================================================= -->
+      <section id="view-scripts" class="hidden space-y-6">
+        <div class="bg-surface border border-borderSubtle rounded-2xl p-5 sm:p-6 shadow-cardDark space-y-4">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-tuneSky">
+                Screenplay Archive
+              </span>
+              <h1 class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">
+                1,000 Full Movie Scripts (<span class="font-mono text-tuneGold">SCR-0001</span> to <span class="font-mono text-tuneGold">SCR-1000</span>)
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Every script features multi-scene INT./EXT. sluglines, action lines, parentheticals, and character dialogue. Click any card to load it directly into the Tune Reader.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="scripts-jump-input" type="number" min="1" max="1000" placeholder="1–1000"
+                class="w-24 px-3 py-2 rounded-xl bg-void border border-borderSubtle font-mono text-xs text-white focus:outline-none focus:border-tuneSky" />
+              <button type="button" onclick="jumpToScriptNumber()" class="px-3.5 py-2 rounded-xl bg-tuneSky hover:bg-tuneSkyDark text-void font-bold text-xs transition">
+                Open SCR
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-borderSubtle">
+            <input id="scripts-filter-search" type="text" oninput="renderScriptsCatalog(1)" placeholder="Filter scripts by title, genre, director, logline..."
+              class="px-3.5 py-2 rounded-xl bg-void border border-borderSubtle text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-tuneSky" />
+            <select id="scripts-filter-genre" onchange="renderScriptsCatalog(1)" class="px-3.5 py-2 rounded-xl bg-void border border-borderSubtle text-xs sm:text-sm text-white focus:outline-none focus:border-tuneSky">
+              <option value="ALL">All Script Genres</option>
+            </select>
+            <select id="scripts-filter-lang" onchange="renderScriptsCatalog(1)" class="px-3.5 py-2 rounded-xl bg-void border border-borderSubtle text-xs sm:text-sm text-white focus:outline-none focus:border-tuneSky">
+              <option value="ALL">All Languages</option>
+            </select>
+          </div>
+          <div id="scripts-catalog-summary" class="font-mono text-xs text-slate-400"></div>
+        </div>
+
+        <div id="scripts-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <!-- Populated by JS -->
+        </div>
+        <div id="scripts-catalog-pagination" class="flex flex-wrap items-center justify-center gap-2 pt-2"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW C: 15,000 WORLD LITERATURE & ARCHIVE BOOKS (BK-00001..15000)  -->
+      <!-- ================================================================= -->
+      <section id="view-books" class="hidden space-y-6">
+        <div class="bg-surface border border-borderSubtle rounded-2xl p-5 sm:p-6 shadow-cardDark space-y-4">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-tuneGold">
+                Global Public Domain &amp; Archive Catalogue
+              </span>
+              <h1 class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">
+                15,000 World Literature Books (<span class="font-mono text-tuneSky">BK-00001</span> to <span class="font-mono text-tuneSky">BK-15000</span>)
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Includes foundational world classics (<em>Don Quixote</em>, <em>The Odyssey</em>, <em>Pride and Prejudice</em>, <em>Crime and Punishment</em>, <em>Les Misérables</em>, <em>Panchatantra</em>, <em>Gitanjali</em>, <em>Bhagavad Gita</em>, <em>Arabian Nights</em>, <em>Journey to the West</em>, <em>Sherlock Holmes</em>, <em>Moby-Dick</em>, <em>Frankenstein</em>) expanded across 10 languages to 15,000 entries.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="books-jump-input" type="number" min="1" max="15000" placeholder="1–15000"
+                class="w-28 px-3 py-2 rounded-xl bg-void border border-borderSubtle font-mono text-xs text-white focus:outline-none focus:border-tuneGold" />
+              <button type="button" onclick="jumpToBookNumber()" class="px-3.5 py-2 rounded-xl bg-tuneGold hover:bg-tuneAmber text-void font-bold text-xs transition">
+                Open BK
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-borderSubtle">
+            <input id="books-filter-search" type="text" oninput="renderBooksCatalog(1)" placeholder="Search 15,000 books by title, author, archive ID..."
+              class="px-3.5 py-2 rounded-xl bg-void border border-borderSubtle text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-tuneGold" />
+            <select id="books-filter-lang" onchange="renderBooksCatalog(1)" class="px-3.5 py-2 rounded-xl bg-void border border-borderSubtle text-xs sm:text-sm text-white focus:outline-none focus:border-tuneGold">
+              <option value="ALL">All Languages</option>
+            </select>
+            <select id="books-filter-genre" onchange="renderBooksCatalog(1)" class="px-3.5 py-2 rounded-xl bg-void border border-borderSubtle text-xs sm:text-sm text-white focus:outline-none focus:border-tuneGold">
+              <option value="ALL">All Literary Genres</option>
+            </select>
+          </div>
+          <div id="books-catalog-summary" class="font-mono text-xs text-slate-400"></div>
+        </div>
+
+        <div id="books-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <!-- Populated by JS -->
+        </div>
+        <div id="books-catalog-pagination" class="flex flex-wrap items-center justify-center gap-2 pt-2"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW D: SAVED / LIKED ITEMS                                       -->
+      <!-- ================================================================= -->
+      <section id="view-saved" class="hidden space-y-6">
+        <div class="bg-surface border border-borderSubtle rounded-2xl p-5 sm:p-6 shadow-cardDark">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-tuneGold">Personal Bookmarks &amp; Likes</span>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">Saved &amp; Liked Scripts &amp; Books</h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Click any item to reopen it immediately in the Tune Reader.</p>
+        </div>
+        <div id="saved-items-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW E: MY COMMENTS & PURCHASES                                   -->
+      <!-- ================================================================= -->
+      <section id="view-purchases" class="hidden space-y-6">
+        <div class="bg-surface border border-borderSubtle rounded-2xl p-5 sm:p-6 shadow-cardDark">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-tuneSky">Receipts &amp; Activity</span>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">My Comments &amp; Purchases</h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Review your purchased editions, receipts, and posted comments.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-6 bg-surface border border-borderSubtle rounded-2xl p-5 shadow-cardDark space-y-3">
+            <h2 class="font-display text-lg font-bold text-white">Purchased Copies &amp; Receipts (<span id="purchases-list-count" class="font-mono text-emerald-400">0</span>)</h2>
+            <div id="purchases-list-container" class="space-y-3"></div>
+          </div>
+
+          <div class="lg:col-span-6 bg-surface border border-borderSubtle rounded-2xl p-5 shadow-cardDark space-y-3">
+            <h2 class="font-display text-lg font-bold text-white">My Posted Comments (<span id="my-comments-list-count" class="font-mono text-tuneGold">0</span>)</h2>
+            <div id="my-comments-list-container" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BUY / GET COPY MODAL (DIGITAL EDITION, PRINT/ARCHIVE, RECEIPT)        -->
+  <!-- ===================================================================== -->
+  <div id="buy-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" onclick="handleBuyBackdropClick(event)">
+    <div class="bg-surface border border-borderSubtle rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 bg-surfaceElev border-b border-borderSubtle flex items-center justify-between gap-3">
+        <div>
+          <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-tuneGold">TUNE Edition &amp; Archive Store</span>
+          <h3 id="buy-modal-title" class="font-display text-lg font-bold text-white truncate">Acquire Copy</h3>
+        </div>
+        <button type="button" onclick="closeBuyModal()" aria-label="Close buy modal" class="w-8 h-8 rounded-lg bg-void hover:bg-tuneCrimson text-slate-300 hover:text-white flex items-center justify-center font-bold transition">
+          &times;
+        </button>
+      </div>
+
+      <form onsubmit="handleConfirmPurchase(event)" class="p-5 space-y-4">
+        <div id="buy-item-summary" class="bg-void p-3.5 rounded-xl border border-borderSubtle text-xs text-slate-300 space-y-1"></div>
+
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-2">Choose Format / Edition</label>
+          <div class="space-y-2 text-xs">
+            <label class="flex items-center justify-between p-3 rounded-xl bg-void border border-borderSubtle cursor-pointer hover:border-tuneGold/50">
+              <span class="flex items-center gap-2">
+                <input type="radio" name="buy-edition" value="Digital Reader + Fountain/EPUB Pack" data-price="4.99" checked class="accent-tuneGold" />
+                <span class="font-bold text-white">Digital Reader + Script/EPUB Pack</span>
+              </span>
+              <span class="font-mono font-bold text-tuneGold">$4.99</span>
+            </label>
+
+            <label class="flex items-center justify-between p-3 rounded-xl bg-void border border-borderSubtle cursor-pointer hover:border-tuneSky/50">
+              <span class="flex items-center gap-2">
+                <input type="radio" name="buy-edition" value="Collector Annotated Edition + Archive Link" data-price="9.99" class="accent-tuneSky" />
+                <span class="font-bold text-white">Collector Annotated Edition + Archive Link</span>
+              </span>
+              <span class="font-mono font-bold text-tuneSky">$9.99</span>
+            </label>
+
+            <label class="flex items-center justify-between p-3 rounded-xl bg-void border border-borderSubtle cursor-pointer hover:border-emerald-400/50">
+              <span class="flex items-center gap-2">
+                <input type="radio" name="buy-edition" value="Open Public Domain / Free Archive Copy" data-price="0.00" class="accent-emerald-400" />
+                <span class="font-bold text-white">Open Public Domain / Free Archive Copy</span>
+              </span>
+              <span class="font-mono font-bold text-emerald-400">$0.00</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-borderSubtle">
+          <button type="button" onclick="closeBuyModal()" class="px-4 py-2 rounded-xl bg-void hover:bg-surfaceHover text-slate-300 text-xs font-bold">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-tuneGold hover:bg-tuneAmber text-void font-bold text-xs sm:text-sm transition">
+            Complete Order &amp; Unlock
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =======================================================================
+    // 1. DETERMINISTIC CATALOGS: 1,000 MOVIE SCRIPTS & 15,000 WORLD BOOKS
+    // =======================================================================
+    const TOTAL_SCRIPTS = 1000;
+    const TOTAL_BOOKS = 15000;
+
+    const SCRIPT_GENRES = [
+      "Neo-Noir Thriller",
+      "Sci-Fi Odyssey",
+      "Mythic Drama",
+      "Monsoon Romance",
+      "Heist & Mystery",
+      "Historical Epic",
+      "Folklore Fantasy",
+      "Psychological Drama"
+    ];
+
+    const WORLD_LANGUAGES = [
+      "English",
+      "Bengali",
+      "Hindi",
+      "French",
+      "German",
+      "Russian",
+      "Spanish",
+      "Japanese",
+      "Arabic",
+      "Sanskrit"
+    ];
+
+    const BOOK_GENRES = [
+      "World Classics",
+      "Mythology & Epics",
+      "Philosophical Fiction",
+      "Adventure & Sea",
+      "Gothic & Mystery",
+      "Folktales & Parables",
+      "Poetry & Devotional",
+      "Social Realism"
+    ];
+
+    const FAMOUS_WORLD_BOOKS = [
+      { title: "Don Quixote", author: "Miguel de Cervantes", language: "Spanish", genre: "World Classics", archiveId: "donquixote00cerv", pages: 863 },
+      { title: "The Odyssey", author: "Homer", language: "English", genre: "Mythology & Epics", archiveId: "odysseyofhomer00home", pages: 541 },
+      { title: "Pride and Prejudice", author: "Jane Austen", language: "English", genre: "World Classics", archiveId: "prideprejudice00aust", pages: 432 },
+      { title: "Crime and Punishment", author: "Fyodor Dostoevsky", language: "Russian", genre: "Philosophical Fiction", archiveId: "crimepunishment00dost", pages: 671 },
+      { title: "Les Misérables", author: "Victor Hugo", language: "French", genre: "Social Realism", archiveId: "lesmiserables01hugo", pages: 1463 },
+      { title: "Panchatantra", author: "Vishnu Sharma (Classical)", language: "Sanskrit", genre: "Folktales & Parables", archiveId: "panchatantratrans00ryde", pages: 497 },
+      { title: "Gitanjali (Song Offerings)", author: "Rabindranath Tagore", language: "Bengali", genre: "Poetry & Devotional", archiveId: "gitanjalisongoff00tago", pages: 148 },
+      { title: "Bhagavad Gita", author: "Vyasa (Classical)", language: "Sanskrit", genre: "Mythology & Epics", archiveId: "bhagavadgita00maharich", pages: 256 },
+      { title: "One Thousand and One Nights (Arabian Nights)", author: "Classical Arabic Anthology", language: "Arabic", genre: "Folktales & Parables", archiveId: "arabiannights00lane", pages: 730 },
+      { title: "Journey to the West", author: "Wu Cheng'en", language: "English", genre: "Mythology & Epics", archiveId: "journeytowest00wu", pages: 912 },
+      { title: "The Adventures of Sherlock Holmes", author: "Arthur Conan Doyle", language: "English", genre: "Gothic & Mystery", archiveId: "adventuresofsher00doyl", pages: 307 },
+      { title: "Moby-Dick; or, The Whale", author: "Herman Melville", language: "English", genre: "Adventure & Sea", archiveId: "mobydickorwhale00melv", pages: 720 },
+      { title: "Frankenstein; or, The Modern Prometheus", author: "Mary Shelley", language: "English", genre: "Gothic & Mystery", archiveId: "frankensteinormo00shel", pages: 280 },
+      { title: "Faust: A Tragedy", author: "Johann Wolfgang von Goethe", language: "German", genre: "Philosophical Fiction", archiveId: "faustatragedy00goet", pages: 464 },
+      { title: "Kokoro", author: "Natsume Sōseki", language: "Japanese", genre: "Philosophical Fiction", archiveId: "kokoronatsumesos00nats", pages: 248 },
+      { title: "Gora", author: "Rabindranath Tagore", language: "Bengali", genre: "Social Realism", archiveId: "gorarabindranath00tago", pages: 408 },
+      { title: "Godan", author: "Munshi Premchand", language: "Hindi", genre: "Social Realism", archiveId: "godanpremchand00prem", pages: 382 },
+      { title: "Madame Bovary", author: "Gustave Flaubert", language: "French", genre: "Social Realism", archiveId: "madamebovary00flau", pages: 329 },
+      { title: "The Brothers Karamazov", author: "Fyodor Dostoevsky", language: "Russian", genre: "Philosophical Fiction", archiveId: "brotherskaramazo00dost", pages: 796 },
+      { title: "Metamorphosis", author: "Franz Kafka", language: "German", genre: "Philosophical Fiction", archiveId: "metamorphosis00kafk", pages: 128 }
+    ];
+
+    const SCRIPT_WORDS_A = [
+      "Glass", "Monsoon", "Midnight", "Iron", "Velvet", "Crimson", "Harbor", "Silent",
+      "Echo", "Lantern", "Solar", "Mirror", "Cinder", "Paper", "Atlas", "Cobalt"
+    ];
+    const SCRIPT_WORDS_B = [
+      "Chronicle", "Signal", "Protocol", "Station", "Symphony", "Cipher", "Horizon", "Valet",
+      "Labyrinth", "Nocturne", "Alibi", "Ferry", "Observatory", "Requiem", "Courier", "Mirage"
+    ];
+    const DIRECTORS = [
+      "Aarav Sen", "Camille Laurent", "Kenji Takahashi", "Elena Rostova",
+      "Mateo Vega", "Nadia Al-Mansoor", "Lukas Weber", "Priya Deshmukh"
+    ];
+
+    function createRng(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function formatScriptId(num) {
+      return `SCR-${String(num).padStart(4, "0")}`;
+    }
+
+    function formatBookId(num) {
+      return `BK-${String(num).padStart(5, "0")}`;
+    }
+
+    function buildScriptRecord(index1Based) {
+      const rng = createRng(900000 + index1Based * 1337);
+      const id = formatScriptId(index1Based);
+      const wA = SCRIPT_WORDS_A[Math.floor(rng() * SCRIPT_WORDS_A.length)];
+      const wB = SCRIPT_WORDS_B[Math.floor(rng() * SCRIPT_WORDS_B.length)];
+      const title = `${wA} ${wB} (${id})`;
+      const genre = SCRIPT_GENRES[(index1Based - 1) % SCRIPT_GENRES.length];
+      const language = WORLD_LANGUAGES[(index1Based - 1) % WORLD_LANGUAGES.length];
+      const director = DIRECTORS[Math.floor(rng() * DIRECTORS.length)];
+      const pages = 96 + Math.floor(rng() * 34);
+      const runtime = `${94 + Math.floor(rng() * 48)} min`;
+      const baseLikes = 120 + Math.floor(rng() * 4800);
+      const char1 = ["KAVYA", "JULIAN", "SORA", "DMITRI", "INDIRA", "HENRIK"][Math.floor(rng() * 6)];
+      const char2 = ["MARCUS", "TARA", "KEN", "VALERIE", "ROHAN", "ZAYN"][Math.floor(rng() * 6)];
+
+      const scenes = [
+        {
+          heading: `INT. ARCHIVE SOUND-VAULT — NIGHT (SCENE 1 • ${id})`,
+          action: `Rain hammers against arched skylights. ${char1} threads a tarnished film reel onto an analog scanner while a single amber lamp illuminates stacks of annotated notebooks.`,
+          dialogue: [
+            { speaker: char1, parenthetical: "(whispering)", line: "Every frame we missed is still sitting inside the grain. Listen closely before the power drops." },
+            { speaker: char2, line: "The vault doors lock automatically at midnight. If this reel doesn't match the ledger, we walk out empty-handed." },
+            { speaker: char1, line: "Look at frame four hundred and twelve. That shadow isn't a trick of the emulsion." }
+          ]
+        },
+        {
+          heading: `EXT. RAIN-SLICKED FERRY PIER — DAWN (SCENE 2 • ${id})`,
+          action: `Fog curls across dark water as distant horns echo through the harbor. ${char2} steps off the gangway clutching a waterproof satchel.`,
+          dialogue: [
+            { speaker: char2, parenthetical: "(catching breath)", line: "They moved the primary ledger to the eastern depot before sunrise." },
+            { speaker: char1, line: "Good. That means we still have ninety minutes ahead of the morning shift." }
+          ]
+        },
+        {
+          heading: `INT. OBSERVATORY CONTROL ROOM — CONTINUOUS (SCENE 3 • ${id})`,
+          action: `Brass dials click softly as a rotating lens sweeps across a wall of star charts and handwritten margin notes.`,
+          dialogue: [
+            { speaker: char1, line: "It wasn't a warning signal. It was a map written in intervals of light." },
+            { speaker: char2, parenthetical: "(smiling faintly)", line: "Then let's read every page before the sky turns white." }
+          ]
+        }
+      ];
+
+      return {
+        id,
+        index: index1Based,
+        kind: "SCRIPT",
+        title,
+        creator: director,
+        genre,
+        language,
+        pages,
+        lengthLabel: `${pages} pp • ${runtime}`,
+        price: 4.99,
+        baseLikes,
+        synopsis: `Original ${genre.toLowerCase()} screenplay (${id}) written in ${language}, following ${char1} and ${char2} across high-stakes discovery and turning points.`,
+        archiveInfo: `TUNE Screenplay Vault • Format: Multi-Scene Shooting Script • ${runtime}`,
+        scenes
+      };
+    }
+
+    function buildBookRecord(index1Based) {
+      const id = formatBookId(index1Based);
+      const famous = FAMOUS_WORLD_BOOKS[(index1Based - 1) % FAMOUS_WORLD_BOOKS.length];
+      const rng = createRng(400000 + index1Based * 6133);
+
+      let title = famous.title;
+      let author = famous.author;
+      let language = famous.language;
+      let genre = famous.genre;
+      let archiveId = famous.archiveId;
+      let pages = famous.pages;
+
+      if (index1Based > FAMOUS_WORLD_BOOKS.length) {
+        const editionNum = Math.ceil(index1Based / FAMOUS_WORLD_BOOKS.length);
+        const lang = WORLD_LANGUAGES[(index1Based + editionNum) % WORLD_LANGUAGES.length];
+        const gen = BOOK_GENRES[(index1Based * 3) % BOOK_GENRES.length];
+        language = lang;
+        genre = gen;
+        title = `${famous.title} — Folio Edition Vol. ${editionNum}`;
+        author = `${famous.author} (${lang} Archive Ed.)`;
+        pages = Math.max(110, famous.pages + ((index1Based % 90) - 40));
+        archiveId = `${famous.archiveId}_ed${index1Based}`;
+      }
+
+      const baseLikes = 240 + Math.floor(rng() * 9500);
+      const chapters = [
+        {
+          heading: `Chapter I — Threshold of ${title}`,
+          paragraphs: [
+            `In the opening pages of ${title} (${id}), ${author} establishes a world where memory, duty, and quiet human resolve collide. Translated and cataloged for the ${language} reading room, the narrative opens at a moment of decision that shapes every subsequent turning point.`,
+            `Readers encounter vivid atmosphere and moral tension right away: ordinary routines carry deeper weight, and every detail in the setting hints at an unspoken history waiting to be uncovered.`
+          ]
+        },
+        {
+          heading: `Chapter II — Trials & Shifting Horizons`,
+          paragraphs: [
+            `As the journey deepens across ${genre.toLowerCase()} motifs, alliances are tested and old certainties begin to fracture. Each encounter reveals a new facet of character rather than a simple answer.`,
+            `Through measured prose and enduring imagery, the text invites slow, attentive reading—rewarding close observation of motif, dialogue, and consequence.`
+          ]
+        },
+        {
+          heading: `Chapter III — Reckoning & Enduring Legacy`,
+          paragraphs: [
+            `Toward the culmination of this excerpt, choices made in earlier chapters converge with unmistakable clarity. What remains is not merely what happened, but what the journey transformed in those who endured it.`,
+            `Archive Identifier: ${archiveId} • Language: ${language} • Cataloged in TUNE World Literature Collection (${id}).`
+          ]
+        }
+      ];
+
+      return {
+        id,
+        index: index1Based,
+        kind: "BOOK",
+        title,
+        creator: author,
+        genre,
+        language,
+        pages,
+        lengthLabel: `${pages} pages • ${language}`,
+        price: 4.99,
+        baseLikes,
+        archiveId,
+        synopsis: `${title} (${id}) by ${author} — ${genre} in ${language}. Public-domain & world archive edition with interactive chapter reading, annotations, and edition acquisition.`,
+        archiveInfo: `Archive Identifier: ${archiveId} • Language: ${language} • ${pages} Pages`,
+        chapters
+      };
+    }
+
+    // Cache built records on demand so 1,000 scripts + 15,000 books load instantaneously with zero lag
+    const scriptCache = {};
+    const bookCache = {};
+
+    function getScriptByNum(num) {
+      if (num < 1 || num > TOTAL_SCRIPTS) return null;
+      if (!scriptCache[num]) scriptCache[num] = buildScriptRecord(num);
+      return scriptCache[num];
+    }
+
+    function getBookByNum(num) {
+      if (num < 1 || num > TOTAL_BOOKS) return null;
+      if (!bookCache[num]) bookCache[num] = buildBookRecord(num);
+      return bookCache[num];
+    }
+
+    function getItemById(itemId) {
+      if (!itemId) return null;
+      if (itemId.startsWith("SCR-")) {
+        const n = parseInt(itemId.replace("SCR-", ""), 10);
+        return getScriptByNum(n);
+      }
+      if (itemId.startsWith("BK-")) {
+        const n = parseInt(itemId.replace("BK-", ""), 10);
+        return getBookByNum(n);
+      }
+      return null;
+    }
+
+    // =======================================================================
+    // 2. PERSISTENT STATE (LOCALSTORAGE)
+    // =======================================================================
+    const TUNE_STORAGE_KEY = "tune_platform_state_v1";
+
+    const DEFAULT_STATE = {
+      currentItemId: "SCR-0001",
+      currentPartIndex: 0,
+      readerFont: "courier",
+      readerFontSize: 16,
+      readerLineHeight: 1.75,
+      readingProgressMap: {
+        "SCR-0001": 18
+      },
+      likedIds: ["SCR-0001", "BK-00001"],
+      bookmarkedIds: ["SCR-0001", "BK-00003", "BK-00007"],
+      purchases: [
+        {
+          receiptId: "REC-8001",
+          itemId: "BK-00001",
+          title: "Don Quixote",
+          kind: "BOOK",
+          edition: "Digital Reader + Script/EPUB Pack",
+          price: "$4.99",
+          date: "2026-11-20"
+        }
+      ],
+      commentsByItem: {
+        "SCR-0001": [
+          {
+            id: "CMT-101",
+            author: "Rhea Chatterjee",
+            text: "Scene 1's analog scanner + midnight rain atmosphere reads super crisp in Courier Prime.",
+            likes: 6,
+            likedByMe: false,
+            timestamp: "2h ago",
+            replies: [
+              { id: "RPL-1", author: "Aarav Sen", text: "Agree—the pacing on the vault lock beat sets up Scene 2 nicely.", timestamp: "1h ago" }
+            ]
+          }
+        ],
+        "BK-00001": [
+          {
+            id: "CMT-102",
+            author: "Mateo Silva",
+            text: "An all-time classic of world literature—love having multi-language editions side by side.",
+            likes: 9,
+            likedByMe: true,
+            timestamp: "1d ago",
+            replies: []
+          }
+        ]
+      }
+    };
+
+    let tuneState = loadTuneState();
+
+    function loadTuneState() {
+      try {
+        const raw = localStorage.getItem(TUNE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            return {
+              ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+              ...parsed,
+              readingProgressMap: parsed.readingProgressMap || {},
+              likedIds: Array.isArray(parsed.likedIds) ? parsed.likedIds : [],
+              bookmarkedIds: Array.isArray(parsed.bookmarkedIds) ? parsed.bookmarkedIds : [],
+              purchases: Array.isArray(parsed.purchases) ? parsed.purchases : [],
+              commentsByItem: parsed.commentsByItem && typeof parsed.commentsByItem === "object" ? parsed.commentsByItem : {}
+            };
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveTuneState() {
+      try {
+        localStorage.setItem(TUNE_STORAGE_KEY, JSON.stringify(tuneState));
+      } catch (e) {}
+      updateHeaderAndSidebarCounters();
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById("toast-banner");
+      document.getElementById("toast-message").textContent = msg;
+      banner.classList.remove("opacity-0", "translate-y-3");
+      clearTimeout(window.__tuneToastTimer);
+      window.__tuneToastTimer = setTimeout(() => {
+        banner.classList.add("opacity-0", "translate-y-3");
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateHeaderAndSidebarCounters() {
+      const savedTotal = new Set([...tuneState.likedIds, ...tuneState.bookmarkedIds]).size;
+      let commentTotal = 0;
+      Object.values(tuneState.commentsByItem || {}).forEach((arr) => {
+        if (Array.isArray(arr)) commentTotal += arr.length;
+      });
+      const purchaseTotal = tuneState.purchases.length;
+
+      document.getElementById("header-saved-count").textContent = String(savedTotal);
+      document.getElementById("header-purchases-count").textContent = String(purchaseTotal);
+      document.getElementById("side-saved-count").textContent = String(savedTotal);
+      document.getElementById("side-activity-count").textContent = String(commentTotal + purchaseTotal);
+      document.getElementById("side-owned-count").textContent = String(purchaseTotal);
+    }
+
+    // =======================================================================
+    // 3. VIEW SWITCHING, CATEGORY CHIPS, GLOBAL SEARCH & SIDEBAR DRAWER
+    // =======================================================================
+    let currentPrimaryView = "watch";
+    let activeCategoryChip = "ALL";
+    let activeLanguageFilter = "ALL";
+    let globalSearchText = "";
+    let suggestionOffset = 0;
+
+    function toggleSidebarDrawer(forceOpen = null) {
+      const sb = document.getElementById("left-sidebar");
+      const bd = document.getElementById("sidebar-backdrop");
+      const isClosed = sb.classList.contains("-translate-x-full");
+      const open = forceOpen !== null ? forceOpen : isClosed;
+      if (open) {
+        sb.classList.remove("-translate-x-full");
+        bd.classList.remove("hidden");
+      } else {
+        sb.classList.add("-translate-x-full");
+        bd.classList.add("hidden");
+      }
+    }
+
+    function switchPrimaryView(viewName) {
+      currentPrimaryView = viewName;
+      stopAutoScrollReader();
+
+      ["watch", "scripts", "books", "saved", "purchases"].forEach((v) => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== viewName);
+        const btn = document.getElementById(`side-btn-${v}`);
+        if (btn) {
+          btn.className = v === viewName
+            ? "w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-tuneCrimson/15 text-tuneCrimson border border-tuneCrimson/35 flex items-center justify-between transition"
+            : "w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-surfaceElev hover:text-white flex items-center justify-between transition";
+        }
+      });
+
+      toggleSidebarDrawer(false);
+
+      if (viewName === "watch") {
+        renderReaderStage();
+        renderRightSuggestions();
+      } else if (viewName === "scripts") {
+        renderScriptsCatalog(1);
+      } else if (viewName === "books") {
+        renderBooksCatalog(1);
+      } else if (viewName === "saved") {
+        renderSavedView();
+      } else if (viewName === "purchases") {
+        renderPurchasesAndCommentsView();
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function initChipsAndLanguageSelects() {
+      const bar = document.getElementById("category-chips-bar");
+      const chips = [
+        "ALL",
+        "Movie Scripts (1,000)",
+        "Books (15,000)",
+        ...SCRIPT_GENRES,
+        ...BOOK_GENRES
+      ];
+      const uniqueChips = [...new Set(chips)];
+
+      bar.innerHTML = uniqueChips.map((chip) => {
+        const active = activeCategoryChip === chip;
+        const label = chip === "ALL" ? "All Stream" : chip;
+        return `
+          <button type="button" onclick="selectCategoryChip('${escapeHtml(chip)}')"
+            class="px-3 py-1 rounded-full font-mono text-[11px] font-semibold whitespace-nowrap transition ${
+              active
+                ? "bg-tuneCrimson text-white"
+                : "bg-surfaceElev hover:bg-surfaceHover text-slate-300 border border-borderSubtle"
+            }">
+            ${escapeHtml(label)}
+          </button>
+        `;
+      }).join("");
+
+      const sideLang = document.getElementById("sidebar-language-filter");
+      const booksLang = document.getElementById("books-filter-lang");
+      const scriptsLang = document.getElementById("scripts-filter-lang");
+      const scriptsGenre = document.getElementById("scripts-filter-genre");
+      const booksGenre = document.getElementById("books-filter-genre");
+
+      WORLD_LANGUAGES.forEach((lang) => {
+        [sideLang, booksLang, scriptsLang].forEach((sel) => {
+          const opt = document.createElement("option");
+          opt.value = lang;
+          opt.textContent = lang;
+          sel.appendChild(opt);
+        });
+      });
+
+      SCRIPT_GENRES.forEach((g) => {
+        const o = document.createElement("option");
+        o.value = g;
+        o.textContent = g;
+        scriptsGenre.appendChild(o);
+      });
+
+      BOOK_GENRES.forEach((g) => {
+        const o = document.createElement("option");
+        o.value = g;
+        o.textContent = g;
+        booksGenre.appendChild(o);
+      });
+    }
+
+    function selectCategoryChip(chip) {
+      activeCategoryChip = chip;
+      initChipsAndLanguageSelects();
+      renderRightSuggestions();
+      if (currentPrimaryView === "scripts") renderScriptsCatalog(1);
+      if (currentPrimaryView === "books") renderBooksCatalog(1);
+    }
+
+    function handleLanguageFilterChange(lang) {
+      activeLanguageFilter = lang;
+      document.getElementById("books-filter-lang").value = lang;
+      document.getElementById("scripts-filter-lang").value = lang;
+      renderRightSuggestions();
+      if (currentPrimaryView === "scripts") renderScriptsCatalog(1);
+      if (currentPrimaryView === "books") renderBooksCatalog(1);
+    }
+
+    function handleGlobalSearch(val) {
+      globalSearchText = val.trim();
+      renderRightSuggestions();
+      if (currentPrimaryView === "scripts") {
+        document.getElementById("scripts-filter-search").value = globalSearchText;
+        renderScriptsCatalog(1);
+      } else if (currentPrimaryView === "books") {
+        document.getElementById("books-filter-search").value = globalSearchText;
+        renderBooksCatalog(1);
+      }
+    }
+
+    function syncMobileSearch(val) {
+      const d = document.getElementById("global-search-input");
+      if (d) d.value = val;
+      handleGlobalSearch(val);
+    }
+
+    function clearGlobalSearch() {
+      globalSearchText = "";
+      document.getElementById("global-search-input").value = "";
+      document.getElementById("mobile-search-input").value = "";
+      handleGlobalSearch("");
+    }
+
+    // =======================================================================
+    // 4. INTERACTIVE BOOK & MOVIE SCRIPT READER STAGE
+    // =======================================================================
+    let autoScrollTimer = null;
+
+    function openItemInReader(itemId, partIdx = 0) {
+      const item = getItemById(itemId);
+      if (!item) return;
+
+      tuneState.currentItemId = item.id;
+      const parts = item.kind === "SCRIPT" ? item.scenes : item.chapters;
+      tuneState.currentPartIndex = Math.min(Math.max(0, partIdx), parts.length - 1);
+      if (typeof tuneState.readingProgressMap[item.id] !== "number") {
+        tuneState.readingProgressMap[item.id] = 10;
+      }
+      saveTuneState();
+
+      if (currentPrimaryView !== "watch") {
+        switchPrimaryView("watch");
+      } else {
+        renderReaderStage();
+        renderRightSuggestions();
+      }
+    }
+
+    function setReaderFont(fontKey) {
+      tuneState.readerFont = fontKey;
+      saveTuneState();
+      renderReaderStage();
+    }
+
+    function adjustReaderFontSize(delta) {
+      tuneState.readerFontSize = Math.min(24, Math.max(13, (tuneState.readerFontSize || 16) + delta));
+      saveTuneState();
+      renderReaderStage();
+    }
+
+    function cycleLineSpacing() {
+      const steps = [1.55, 1.75, 2.0];
+      const cur = tuneState.readerLineHeight || 1.75;
+      const idx = steps.indexOf(cur);
+      tuneState.readerLineHeight = steps[(idx + 1) % steps.length];
+      saveTuneState();
+      renderReaderStage();
+    }
+
+    function stepReaderPart(delta) {
+      const item = getItemById(tuneState.currentItemId) || getScriptByNum(1);
+      const parts = item.kind === "SCRIPT" ? item.scenes : item.chapters;
+      const nextIdx = (tuneState.currentPartIndex + delta + parts.length) % parts.length;
+      tuneState.currentPartIndex = nextIdx;
+      const pct = Math.round(((nextIdx + 1) / parts.length) * 100);
+      tuneState.readingProgressMap[item.id] = Math.max(tuneState.readingProgressMap[item.id] || 0, pct);
+      saveTuneState();
+      renderReaderStage();
+      document.getElementById("reader-scroll-box").scrollTop = 0;
+    }
+
+    function toggleAutoScrollReader() {
+      if (autoScrollTimer) {
+        stopAutoScrollReader();
+      } else {
+        const box = document.getElementById("reader-scroll-box");
+        const btn = document.getElementById("autoscroll-toggle-btn");
+        btn.textContent = "Auto-Scroll: ON";
+        btn.className = "px-3 py-1.5 rounded-xl bg-tuneSky text-void font-mono text-xs font-bold transition";
+        autoScrollTimer = setInterval(() => {
+          if (box.scrollTop + box.clientHeight >= box.scrollHeight - 4) {
+            stopAutoScrollReader();
+            return;
+          }
+          box.scrollTop += 1.5;
+          handleReaderScroll();
+        }, 45);
+      }
+    }
+
+    function stopAutoScrollReader() {
+      if (autoScrollTimer) {
+        clearInterval(autoScrollTimer);
+        autoScrollTimer = null;
+      }
+      const btn = document.getElementById("autoscroll-toggle-btn");
+      if (btn) {
+        btn.textContent = "Auto-Scroll: OFF";
+        btn.className = "px-3 py-1.5 rounded-xl bg-void hover:bg-surfaceHover border border-tuneSky/40 font-mono text-xs font-bold text-tuneSky transition";
+      }
+    }
+
+    function handleReaderScroll() {
+      const box = document.getElementById("reader-scroll-box");
+      const item = getItemById(tuneState.currentItemId);
+      if (!box || !item) return;
+
+      const maxScroll = Math.max(1, box.scrollHeight - box.clientHeight);
+      const scrollRatio = Math.min(1, Math.max(0, box.scrollTop / maxScroll));
+      const parts = item.kind === "SCRIPT" ? item.scenes : item.chapters;
+      const basePct = (tuneState.currentPartIndex / parts.length) * 100;
+      const slicePct = (1 / parts.length) * 100;
+      const totalPct = Math.min(100, Math.round(basePct + scrollRatio * slicePct));
+
+      tuneState.readingProgressMap[item.id] = Math.max(tuneState.readingProgressMap[item.id] || 0, totalPct);
+      updateProgressBarUi(totalPct);
+    }
+
+    function updateProgressBarUi(pct) {
+      const safePct = Math.min(100, Math.max(0, pct || 0));
+      document.getElementById("reader-progress-bar").style.width = `${safePct}%`;
+      document.getElementById("reader-progress-percent").textContent = `${safePct}%`;
+    }
+
+    function renderReaderStage() {
+      const item = getItemById(tuneState.currentItemId) || getScriptByNum(1);
+      tuneState.currentItemId = item.id;
+
+      const isScript = item.kind === "SCRIPT";
+      const parts = isScript ? item.scenes : item.chapters;
+      const pIdx = Math.min(Math.max(0, tuneState.currentPartIndex || 0), parts.length - 1);
+      const part = parts[pIdx];
+
+      document.getElementById("reader-code-badge").textContent = item.id;
+      document.getElementById("reader-type-badge").textContent = isScript ? "FULL MOVIE SCRIPT" : "WORLD BOOK EDITION";
+      document.getElementById("reader-lang-badge").textContent = item.language;
+      document.getElementById("reader-part-indicator").textContent =
+        `${isScript ? "Scene" : "Chapter"} ${pIdx + 1} / ${parts.length}`;
+
+      // Font buttons highlight
+      const fontKey = tuneState.readerFont || "courier";
+      ["serif", "courier", "sans"].forEach((k) => {
+        const btn = document.getElementById(`font-btn-${k}`);
+        btn.className = k === fontKey
+          ? "px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold bg-tuneGold text-void transition"
+          : "px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold bg-void hover:bg-surfaceHover text-slate-300 border border-borderSubtle transition";
+      });
+
+      const bodyEl = document.getElementById("reader-content-body");
+      bodyEl.className = `font-mode-${fontKey} text-slate-200 space-y-4`;
+      bodyEl.style.fontSize = `${tuneState.readerFontSize || 16}px`;
+      bodyEl.style.lineHeight = String(tuneState.readerLineHeight || 1.75);
+
+      document.getElementById("reader-font-size-label").textContent = `${tuneState.readerFontSize || 16}px`;
+      document.getElementById("reader-spacing-label").textContent = String(tuneState.readerLineHeight || 1.75);
+
+      if (isScript) {
+        const dlgHtml = part.dialogue.map((d) => `
+          <div class="pl-4 sm:pl-14 pr-2 sm:pr-10 space-y-0.5">
+            <div class="font-bold text-tuneGold uppercase tracking-wider text-[0.9em]">${escapeHtml(d.speaker)}</div>
+            ${d.parenthetical ? `<div class="italic text-slate-400 text-[0.9em]">${escapeHtml(d.parenthetical)}</div>` : ""}
+            <p class="text-white">${escapeHtml(d.line)}</p>
+          </div>
+        `).join("");
+
+        bodyEl.innerHTML = `
+          <div class="pb-2 border-b border-borderSubtle">
+            <div class="font-bold text-tuneSky uppercase tracking-wide">${escapeHtml(part.heading)}</div>
+          </div>
+          <p class="text-slate-200">${escapeHtml(part.action)}</p>
+          ${dlgHtml}
+        `;
+      } else {
+        bodyEl.innerHTML = `
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-tuneGold pb-2 border-b border-borderSubtle">
+            ${escapeHtml(part.heading)}
+          </h2>
+          ${part.paragraphs.map((para) => `<p class="text-slate-200">${escapeHtml(para)}</p>`).join("")}
+        `;
+      }
+
+      // Metadata & action buttons
+      document.getElementById("watch-item-title").textContent = item.title;
+      document.getElementById("watch-item-submeta").innerHTML = `
+        <span class="text-tuneSky font-bold">${escapeHtml(item.creator)}</span>
+        <span>&bull;</span>
+        <span>${escapeHtml(item.genre)}</span>
+        <span>&bull;</span>
+        <span>${escapeHtml(item.lengthLabel)}</span>
+      `;
+      document.getElementById("watch-item-synopsis").textContent = item.synopsis;
+      document.getElementById("watch-item-archive-info").textContent = item.archiveInfo;
+
+      const isLiked = tuneState.likedIds.includes(item.id);
+      const totalLikes = item.baseLikes + (isLiked ? 1 : 0);
+      const likeBtn = document.getElementById("watch-like-btn");
+      likeBtn.className = isLiked
+        ? "px-3.5 py-2 rounded-xl bg-tuneCrimson/20 border border-tuneCrimson font-mono text-xs font-bold text-tuneCrimson flex items-center gap-1.5 transition"
+        : "px-3.5 py-2 rounded-xl bg-surfaceElev hover:bg-surfaceHover border border-borderSubtle font-mono text-xs font-bold text-white flex items-center gap-1.5 transition";
+      document.getElementById("watch-like-count").textContent = String(totalLikes);
+
+      const isSaved = tuneState.bookmarkedIds.includes(item.id);
+      const saveBtn = document.getElementById("watch-bookmark-btn");
+      saveBtn.className = isSaved
+        ? "px-3.5 py-2 rounded-xl bg-tuneGold/20 border border-tuneGold font-mono text-xs font-bold text-tuneGold flex items-center gap-1.5 transition"
+        : "px-3.5 py-2 rounded-xl bg-surfaceElev hover:bg-surfaceHover border border-borderSubtle font-mono text-xs font-bold text-slate-200 flex items-center gap-1.5 transition";
+      document.getElementById("watch-bookmark-label").textContent = isSaved ? "Saved" : "Save";
+
+      const alreadyOwned = tuneState.purchases.some((p) => p.itemId === item.id);
+      const buyBtn = document.getElementById("watch-buy-btn");
+      if (alreadyOwned) {
+        buyBtn.textContent = "Owned in Library ✓";
+        buyBtn.className = "px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-bold text-xs sm:text-sm transition";
+      } else {
+        buyBtn.textContent = `Buy / Get Copy ($${item.price.toFixed(2)})`;
+        buyBtn.className = "px-4 py-2 rounded-xl bg-tuneGold hover:bg-tuneAmber text-void font-bold text-xs sm:text-sm shadow transition";
+      }
+
+      updateProgressBarUi(tuneState.readingProgressMap[item.id] || 0);
+      renderCommentsForCurrentItem();
+    }
+
+    function toggleCurrentItemLike() {
+      const id = tuneState.currentItemId;
+      const idx = tuneState.likedIds.indexOf(id);
+      if (idx === -1) {
+        tuneState.likedIds.push(id);
+        showToast(`Liked ${id}`);
+      } else {
+        tuneState.likedIds.splice(idx, 1);
+        showToast(`Removed like from ${id}`);
+      }
+      saveTuneState();
+      renderReaderStage();
+    }
+
+    function toggleCurrentItemBookmark() {
+      const id = tuneState.currentItemId;
+      const idx = tuneState.bookmarkedIds.indexOf(id);
+      if (idx === -1) {
+        tuneState.bookmarkedIds.push(id);
+        showToast(`Saved ${id} to bookmarks`);
+      } else {
+        tuneState.bookmarkedIds.splice(idx, 1);
+        showToast(`Removed ${id} from bookmarks`);
+      }
+      saveTuneState();
+      renderReaderStage();
+    }
+
+    // =======================================================================
+    // 5. RIGHT-HAND DYNAMIC SUGGESTIONS SIDEBAR
+    // =======================================================================
+    function refreshSuggestions() {
+      suggestionOffset = (suggestionOffset + 5) % 1000;
+      renderRightSuggestions();
+      showToast("Updated suggested scripts & books");
+    }
+
+    function renderRightSuggestions() {
+      const listEl = document.getElementById("right-suggestions-list");
+      const suggestions = [];
+      const q = globalSearchText.toLowerCase();
+
+      // Mix recommended books & scripts deterministically + offset
+      let sPtr = (suggestionOffset % TOTAL_SCRIPTS) + 1;
+      let bPtr = ((suggestionOffset * 13) % TOTAL_BOOKS) + 1;
+      let guard = 0;
+
+      while (suggestions.length < 10 && guard < 250) {
+        guard++;
+        const pickBook = suggestions.length % 2 === 1;
+        const candidate = pickBook ? getBookByNum(bPtr) : getScriptByNum(sPtr);
+
+        if (pickBook) bPtr = (bPtr % TOTAL_BOOKS) + 1;
+        else sPtr = (sPtr % TOTAL_SCRIPTS) + 1;
+
+        if (!candidate || candidate.id === tuneState.currentItemId) continue;
+
+        if (activeCategoryChip === "Movie Scripts (1,000)" && candidate.kind !== "SCRIPT") continue;
+        if (activeCategoryChip === "Books (15,000)" && candidate.kind !== "BOOK") continue;
+        if (
+          activeCategoryChip !== "ALL" &&
+          activeCategoryChip !== "Movie Scripts (1,000)" &&
+          activeCategoryChip !== "Books (15,000)" &&
+          candidate.genre !== activeCategoryChip
+        ) {
+          continue;
+        }
+
+        if (activeLanguageFilter !== "ALL" && candidate.language !== activeLanguageFilter) continue;
+
+        if (q) {
+          const hay = `${candidate.id} ${candidate.title} ${candidate.creator} ${candidate.genre} ${candidate.language}`.toLowerCase();
+          if (!hay.includes(q)) continue;
+        }
+
+        suggestions.push(candidate);
+      }
+
+      if (suggestions.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-4 rounded-xl bg-void border border-borderSubtle text-xs text-slate-400 text-center space-y-2">
+            <p>No suggestions match current filter.</p>
+            <button type="button" onclick="activeCategoryChip='ALL'; activeLanguageFilter='ALL'; clearGlobalSearch(); initChipsAndLanguageSelects(); renderRightSuggestions();" class="px-3 py-1 rounded-lg bg-tuneSky text-void font-bold">
+              Reset Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = suggestions.map((item) => {
+        const isScript = item.kind === "SCRIPT";
+        return `
+          <button type="button" onclick="openItemInReader('${escapeHtml(item.id)}', 0)"
+            class="w-full text-left p-3 rounded-xl bg-void hover:bg-surfaceHover border border-borderSubtle hover:border-tuneSky/40 transition flex items-start gap-3 group">
+            <div class="w-16 h-12 rounded-lg shrink-0 flex flex-col items-center justify-center font-mono text-[10px] font-bold border ${
+              isScript
+                ? "bg-tuneCrimson/15 border-tuneCrimson/35 text-tuneCrimson"
+                : "bg-tuneGold/15 border-tuneGold/35 text-tuneGold"
+            }">
+              <span>${isScript ? "SCRIPT" : "BOOK"}</span>
+              <span class="text-[9px] text-white/80">${escapeHtml(item.language.slice(0, 3).toUpperCase())}</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="font-display font-bold text-xs sm:text-sm text-white group-hover:text-tuneSky truncate">
+                ${escapeHtml(item.title)}
+              </div>
+              <div class="font-mono text-[11px] text-slate-400 truncate mt-0.5">
+                ${escapeHtml(item.id)} &bull; ${escapeHtml(item.creator)}
+              </div>
+              <div class="flex items-center justify-between gap-2 font-mono text-[10px] text-slate-500 mt-1">
+                <span>${escapeHtml(item.genre)}</span>
+                <span class="text-tuneGold">$${item.price.toFixed(2)}</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    // =======================================================================
+    // 6. COMMENTS SYSTEM (POST, LIKE, REPLY, PERSISTED IN LOCALSTORAGE)
+    // =======================================================================
+    function renderCommentsForCurrentItem() {
+      const itemId = tuneState.currentItemId;
+      const list = Array.isArray(tuneState.commentsByItem[itemId]) ? tuneState.commentsByItem[itemId] : [];
+      document.getElementById("comments-count-label").textContent = String(list.length);
+
+      const container = document.getElementById("comments-list-container");
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-void border border-borderSubtle text-xs text-slate-400 text-center">
+            No comments yet for ${escapeHtml(itemId)}. Be the first to share thoughts above.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map((c) => {
+        const repliesHtml = (c.replies || []).map((r) => `
+          <div class="ml-6 pl-3 border-l border-tuneSky/35 py-1.5 text-xs space-y-0.5">
+            <div class="font-mono text-[11px] text-tuneSky font-bold">
+              ${escapeHtml(r.author)} <span class="text-slate-500 font-normal">&bull; ${escapeHtml(r.timestamp)}</span>
+            </div>
+            <p class="text-slate-200">${escapeHtml(r.text)}</p>
+          </div>
+        `).join("");
+
+        return `
+          <div class="bg-void border border-borderSubtle rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+              <span class="font-bold text-white">${escapeHtml(c.author)}</span>
+              <span class="text-slate-500">${escapeHtml(c.timestamp)}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200">${escapeHtml(c.text)}</p>
+
+            <div class="flex items-center gap-3 pt-1 font-mono text-[11px]">
+              <button type="button" onclick="toggleCommentLike('${escapeHtml(c.id)}')" class="${c.likedByMe ? "text-tuneCrimson font-bold" : "text-slate-400 hover:text-white"}">
+                &#10084; ${c.likes || 0}
+              </button>
+              <button type="button" onclick="toggleReplyBox('${escapeHtml(c.id)}')" class="text-tuneSky hover:underline">
+                Reply
+              </button>
+            </div>
+
+            <div id="reply-box-${escapeHtml(c.id)}" class="hidden pt-2 flex items-center gap-2">
+              <input id="reply-input-${escapeHtml(c.id)}" type="text" placeholder="Write a reply..."
+                class="flex-1 px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-xs text-white focus:outline-none focus:border-tuneSky" />
+              <button type="button" onclick="submitCommentReply('${escapeHtml(c.id)}')" class="px-3 py-1.5 rounded-lg bg-tuneSky text-void font-bold text-xs">
+                Send
+              </button>
+            </div>
+
+            ${repliesHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function handleAddCommentSubmit(e) {
+      e.preventDefault();
+      const itemId = tuneState.currentItemId;
+      const authorRaw = document.getElementById("comment-author-input").value.trim();
+      const text = document.getElementById("comment-text-input").value.trim();
+      if (!text) return;
+
+      if (!Array.isArray(tuneState.commentsByItem[itemId])) {
+        tuneState.commentsByItem[itemId] = [];
+      }
+
+      tuneState.commentsByItem[itemId].unshift({
+        id: `CMT-${Date.now().toString().slice(-5)}`,
+        author: authorRaw || "Tune Reader",
+        text,
+        likes: 0,
+        likedByMe: false,
+        timestamp: "Just now",
+        replies: []
+      });
+
+      document.getElementById("comment-text-input").value = "";
+      saveTuneState();
+      renderCommentsForCurrentItem();
+      showToast("Posted comment");
+    }
+
+    function toggleCommentLike(commentId) {
+      const list = tuneState.commentsByItem[tuneState.currentItemId] || [];
+      const c = list.find((item) => item.id === commentId);
+      if (!c) return;
+      c.likedByMe = !c.likedByMe;
+      c.likes = Math.max(0, (c.likes || 0) + (c.likedByMe ? 1 : -1));
+      saveTuneState();
+      renderCommentsForCurrentItem();
+    }
+
+    function toggleReplyBox(commentId) {
+      const box = document.getElementById(`reply-box-${commentId}`);
+      if (box) box.classList.toggle("hidden");
+    }
+
+    function submitCommentReply(commentId) {
+      const input = document.getElementById(`reply-input-${commentId}`);
+      if (!input) return;
+      const replyText = input.value.trim();
+      if (!replyText) return;
+
+      const list = tuneState.commentsByItem[tuneState.currentItemId] || [];
+      const c = list.find((item) => item.id === commentId);
+      if (!c) return;
+      if (!Array.isArray(c.replies)) c.replies = [];
+      c.replies.push({
+        id: `RPL-${Date.now().toString().slice(-4)}`,
+        author: "Tune Reader",
+        text: replyText,
+        timestamp: "Just now"
+      });
+      input.value = "";
+      saveTuneState();
+      renderCommentsForCurrentItem();
+      showToast("Reply posted");
+    }
+
+    // =======================================================================
+    // 7. BUY / GET COPY MODAL & PURCHASES HISTORY
+    // =======================================================================
+    let pendingBuyItem = null;
+
+    function openBuyModalForCurrentItem() {
+      const item = getItemById(tuneState.currentItemId);
+      if (!item) return;
+      openBuyModalForItem(item.id);
+    }
+
+    function openBuyModalForItem(itemId) {
+      const item = getItemById(itemId);
+      if (!item) return;
+      pendingBuyItem = item;
+
+      document.getElementById("buy-modal-title").textContent = `Get Copy: ${item.title}`;
+      document.getElementById("buy-item-summary").innerHTML = `
+        <div class="font-mono text-tuneSky font-bold">${escapeHtml(item.id)} • ${item.kind} • ${escapeHtml(item.language)}</div>
+        <div class="font-bold text-white text-sm mt-0.5">${escapeHtml(item.title)}</div>
+        <div class="text-slate-400">${escapeHtml(item.creator)} • ${escapeHtml(item.lengthLabel)}</div>
+      `;
+
+      const modal = document.getElementById("buy-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeBuyModal() {
+      const modal = document.getElementById("buy-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      pendingBuyItem = null;
+    }
+
+    function handleBuyBackdropClick(e) {
+      if (e.target && e.target.id === "buy-modal") closeBuyModal();
+    }
+
+    function handleConfirmPurchase(e) {
+      e.preventDefault();
+      if (!pendingBuyItem) return;
+
+      const selectedRadio = document.querySelector('input[name="buy-edition"]:checked');
+      const edition = selectedRadio ? selectedRadio.value : "Digital Reader Pack";
+      const priceStr = selectedRadio ? selectedRadio.getAttribute("data-price") : "4.99";
+
+      const receipt = {
+        receiptId: `REC-${Date.now().toString().slice(-5)}`,
+        itemId: pendingBuyItem.id,
+        title: pendingBuyItem.title,
+        kind: pendingBuyItem.kind,
+        edition,
+        price: `$${parseFloat(priceStr).toFixed(2)}`,
+        date: new Date().toISOString().slice(0, 10)
+      };
+
+      tuneState.purchases.unshift(receipt);
+      saveTuneState();
+      closeBuyModal();
+      showToast(`Unlocked ${pendingBuyItem.id} (${receipt.receiptId})`);
+      if (tuneState.currentItemId === pendingBuyItem.id && currentPrimaryView === "watch") {
+        renderReaderStage();
+      }
+      if (currentPrimaryView === "purchases") {
+        renderPurchasesAndCommentsView();
+      }
+    }
+
+    // =======================================================================
+    // 8. CATALOG BROWSERS: 1,000 SCRIPTS & 15,000 BOOKS + SAVED + PURCHASES
+    // =======================================================================
+    const CATALOG_PAGE_SIZE = 24;
+
+    function jumpToScriptNumber() {
+      const n = parseInt(document.getElementById("scripts-jump-input").value, 10);
+      if (!n || n < 1 || n > TOTAL_SCRIPTS) {
+        showToast("Enter a script number between 1 and 1,000");
+        return;
+      }
+      openItemInReader(formatScriptId(n), 0);
+    }
+
+    function jumpToBookNumber() {
+      const n = parseInt(document.getElementById("books-jump-input").value, 10);
+      if (!n || n < 1 || n > TOTAL_BOOKS) {
+        showToast("Enter a book number between 1 and 15,000");
+        return;
+      }
+      openItemInReader(formatBookId(n), 0);
+    }
+
+    function renderScriptsCatalog(page = 1) {
+      const q = (document.getElementById("scripts-filter-search")?.value || globalSearchText || "").trim().toLowerCase();
+      const genre = document.getElementById("scripts-filter-genre")?.value || "ALL";
+      const lang = document.getElementById("scripts-filter-lang")?.value || activeLanguageFilter || "ALL";
+
+      const matched = [];
+      for (let i = 1; i <= TOTAL_SCRIPTS; i++) {
+        const sc = getScriptByNum(i);
+        if (genre !== "ALL" && sc.genre !== genre) continue;
+        if (lang !== "ALL" && sc.language !== lang) continue;
+        if (q) {
+          const hay = `${sc.id} ${sc.title} ${sc.creator} ${sc.genre} ${sc.language} ${sc.synopsis}`.toLowerCase();
+          if (!hay.includes(q)) continue;
+        }
+        matched.push(sc);
+      }
+
+      const totalPages = Math.max(1, Math.ceil(matched.length / CATALOG_PAGE_SIZE));
+      const safePage = Math.min(Math.max(1, page), totalPages);
+      const slice = matched.slice((safePage - 1) * CATALOG_PAGE_SIZE, safePage * CATALOG_PAGE_SIZE);
+
+      document.getElementById("scripts-catalog-summary").textContent =
+        `Matched ${matched.length.toLocaleString()} of 1,000 movie scripts • Page ${safePage} of ${totalPages}`;
+
+      const grid = document.getElementById("scripts-catalog-grid");
+      grid.innerHTML = slice.map((sc) => `
+        <article class="bg-surface border border-borderSubtle hover:border-tuneSky/50 rounded-2xl p-4 shadow-cardDark flex flex-col justify-between gap-3 transition">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between font-mono text-[11px]">
+              <span class="font-bold text-tuneCrimson">${escapeHtml(sc.id)}</span>
+              <span class="text-tuneGold">${escapeHtml(sc.language)}</span>
+            </div>
+            <h3 class="font-display font-bold text-sm sm:text-base text-white line-clamp-1">${escapeHtml(sc.title)}</h3>
+            <p class="font-mono text-[11px] text-slate-400">${escapeHtml(sc.creator)} &bull; ${escapeHtml(sc.genre)}</p>
+            <p class="text-xs text-slate-300 line-clamp-2">${escapeHtml(sc.synopsis)}</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-borderSubtle">
+            <span class="font-mono text-[11px] text-slate-400">${escapeHtml(sc.lengthLabel)}</span>
+            <button type="button" onclick="openItemInReader('${escapeHtml(sc.id)}', 0)" class="px-3 py-1.5 rounded-lg bg-tuneCrimson hover:bg-tuneCrimsonDark text-white font-bold text-xs transition">
+              Read Script
+            </button>
+          </div>
+        </article>
+      `).join("");
+
+      renderCatalogPagination("scripts-catalog-pagination", safePage, totalPages, "renderScriptsCatalog");
+    }
+
+    function renderBooksCatalog(page = 1) {
+      const q = (document.getElementById("books-filter-search")?.value || globalSearchText || "").trim().toLowerCase();
+      const lang = document.getElementById("books-filter-lang")?.value || activeLanguageFilter || "ALL";
+      const genre = document.getElementById("books-filter-genre")?.value || "ALL";
+
+      const matched = [];
+      for (let i = 1; i <= TOTAL_BOOKS; i++) {
+        const bk = getBookByNum(i);
+        if (lang !== "ALL" && bk.language !== lang) continue;
+        if (genre !== "ALL" && bk.genre !== genre) continue;
+        if (q) {
+          const hay = `${bk.id} ${bk.title} ${bk.creator} ${bk.language} ${bk.genre} ${bk.archiveId}`.toLowerCase();
+          if (!hay.includes(q)) continue;
+        }
+        matched.push(bk);
+      }
+
+      const totalPages = Math.max(1, Math.ceil(matched.length / CATALOG_PAGE_SIZE));
+      const safePage = Math.min(Math.max(1, page), totalPages);
+      const slice = matched.slice((safePage - 1) * CATALOG_PAGE_SIZE, safePage * CATALOG_PAGE_SIZE);
+
+      document.getElementById("books-catalog-summary").textContent =
+        `Matched ${matched.length.toLocaleString()} of 15,000 world books • Page ${safePage} of ${totalPages}`;
+
+      const grid = document.getElementById("books-catalog-grid");
+      grid.innerHTML = slice.map((bk) => `
+        <article class="bg-surface border border-borderSubtle hover:border-tuneGold/50 rounded-2xl p-4 shadow-cardDark flex flex-col justify-between gap-3 transition">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between font-mono text-[11px]">
+              <span class="font-bold text-tuneGold">${escapeHtml(bk.id)}</span>
+              <span class="text-tuneSky">${escapeHtml(bk.language)}</span>
+            </div>
+            <h3 class="font-display font-bold text-sm sm:text-base text-white line-clamp-1">${escapeHtml(bk.title)}</h3>
+            <p class="font-mono text-[11px] text-slate-400 truncate">${escapeHtml(bk.creator)}</p>
+            <p class="text-xs text-slate-300 line-clamp-2">${escapeHtml(bk.synopsis)}</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-borderSubtle">
+            <span class="font-mono text-[11px] text-slate-400">${bk.pages} pp</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openItemInReader('${escapeHtml(bk.id)}', 0)" class="px-3 py-1.5 rounded-lg bg-tuneGold hover:bg-tuneAmber text-void font-bold text-xs transition">
+                Read Book
+              </button>
+              <button type="button" onclick="openBuyModalForItem('${escapeHtml(bk.id)}')" class="px-2.5 py-1.5 rounded-lg bg-surfaceElev hover:bg-surfaceHover border border-borderSubtle font-mono text-[11px] text-white">
+                Buy
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      renderCatalogPagination("books-catalog-pagination", safePage, totalPages, "renderBooksCatalog");
+    }
+
+    function renderCatalogPagination(containerId, currentPage, totalPages, fnName) {
+      const wrap = document.getElementById(containerId);
+      if (totalPages <= 1) {
+        wrap.innerHTML = "";
+        return;
+      }
+      const buttons = [];
+      const addBtn = (label, pageNum, disabled = false, active = false) => {
+        buttons.push(`
+          <button type="button" ${disabled ? "disabled" : `onclick="${fnName}(${pageNum}); window.scrollTo({ top: 0, behavior: 'smooth' });"`}
+            class="px-3 py-1.5 rounded-lg font-mono text-xs font-bold transition ${
+              active
+                ? "bg-tuneCrimson text-white"
+                : disabled
+                  ? "bg-surface text-slate-600 cursor-not-allowed"
+                  : "bg-surfaceElev hover:bg-surfaceHover text-slate-200 border border-borderSubtle"
+            }">
+            ${label}
+          </button>
+        `);
+      };
+      addBtn("&laquo; Prev", currentPage - 1, currentPage <= 1);
+      const start = Math.max(1, currentPage - 2);
+      const end = Math.min(totalPages, currentPage + 2);
+      for (let p = start; p <= end; p++) {
+        addBtn(String(p), p, false, p === currentPage);
+      }
+      addBtn("Next &raquo;", currentPage + 1, currentPage >= totalPages);
+      wrap.innerHTML = buttons.join("");
+    }
+
+    function renderSavedView() {
+      const ids = [...new Set([...tuneState.bookmarkedIds, ...tuneState.likedIds])];
+      const grid = document.getElementById("saved-items-grid");
+
+      if (ids.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-surface border border-borderSubtle rounded-2xl p-8 text-center text-xs sm:text-sm text-slate-400">
+            No saved or liked items yet. Click Like or Save on any script or book in the reader.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = ids.map((id) => {
+        const item = getItemById(id);
+        if (!item) return "";
+        return `
+          <div class="bg-surface border border-borderSubtle rounded-2xl p-4 shadow-cardDark flex flex-col justify-between gap-3">
+            <div>
+              <div class="font-mono text-[11px] text-tuneGold font-bold">${escapeHtml(item.id)} • ${item.kind} • ${escapeHtml(item.language)}</div>
+              <h3 class="font-display font-bold text-base text-white mt-0.5">${escapeHtml(item.title)}</h3>
+              <p class="font-mono text-xs text-slate-400 mt-0.5">${escapeHtml(item.creator)}</p>
+            </div>
+            <button type="button" onclick="openItemInReader('${escapeHtml(item.id)}', 0)" class="w-full py-2 rounded-xl bg-tuneSky hover:bg-tuneSkyDark text-void font-bold text-xs transition">
+              Open in Reader
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderPurchasesAndCommentsView() {
+      const pList = tuneState.purchases || [];
+      document.getElementById("purchases-list-count").textContent = String(pList.length);
+      document.getElementById("purchases-list-container").innerHTML = pList.length === 0
+        ? `<div class="p-4 rounded-xl bg-void border border-borderSubtle text-xs text-slate-400">No purchases yet.</div>`
+        : pList.map((p) => `
+          <div class="p-3.5 rounded-xl bg-void border border-borderSubtle space-y-1 text-xs">
+            <div class="flex items-center justify-between font-mono">
+              <span class="text-emerald-400 font-bold">${escapeHtml(p.receiptId)} &bull; ${escapeHtml(p.itemId)}</span>
+              <span class="text-tuneGold font-bold">${escapeHtml(p.price)}</span>
+            </div>
+            <div class="font-display font-bold text-sm text-white">${escapeHtml(p.title)}</div>
+            <div class="text-slate-400">${escapeHtml(p.edition)} &bull; ${escapeHtml(p.date)}</div>
+          </div>
+        `).join("");
+
+      const flatComments = [];
+      Object.entries(tuneState.commentsByItem || {}).forEach(([itemId, arr]) => {
+        if (!Array.isArray(arr)) return;
+        arr.forEach((c) => flatComments.push({ itemId, ...c }));
+      });
+
+      document.getElementById("my-comments-list-count").textContent = String(flatComments.length);
+      document.getElementById("my-comments-list-container").innerHTML = flatComments.length === 0
+        ? `<div class="p-4 rounded-xl bg-void border border-borderSubtle text-xs text-slate-400">No comments posted yet.</div>`
+        : flatComments.map((c) => `
+          <div class="p-3.5 rounded-xl bg-void border border-borderSubtle space-y-1.5 text-xs">
+            <div class="flex items-center justify-between font-mono text-[11px]">
+              <button type="button" onclick="openItemInReader('${escapeHtml(c.itemId)}', 0)" class="text-tuneSky font-bold hover:underline">
+                ${escapeHtml(c.itemId)} &rarr;
+              </button>
+              <span class="text-slate-500">${escapeHtml(c.timestamp)}</span>
+            </div>
+            <div class="font-bold text-white">${escapeHtml(c.author)}</div>
+            <p class="text-slate-200">${escapeHtml(c.text)}</p>
+          </div>
+        `).join("");
+    }
+
+    function resetAllDemoData() {
+      stopAutoScrollReader();
+      tuneState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      activeCategoryChip = "ALL";
+      activeLanguageFilter = "ALL";
+      globalSearchText = "";
+      document.getElementById("global-search-input").value = "";
+      document.getElementById("mobile-search-input").value = "";
+      document.getElementById("sidebar-language-filter").value = "ALL";
+      saveTuneState();
+      initChipsAndLanguageSelects();
+      switchPrimaryView("watch");
+      showToast("Reset all demo data, bookmarks, comments & purchases");
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeBuyModal();
+        toggleSidebarDrawer(false);
+      }
+    });
+
+    window.onload = function () {
+      initChipsAndLanguageSelects();
+      updateHeaderAndSidebarCounters();
+      renderReaderStage();
+      renderRightSuggestions();
+    };
+  </script>
+</body>
+</html>
